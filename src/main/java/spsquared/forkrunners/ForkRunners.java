@@ -7,6 +7,14 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import spsquared.forkrunners.event.FREvents;
+import spsquared.forkrunners.network.FRNetworking;
+import spsquared.forkrunners.sounds.FRSounds;
+import spsquared.forkrunners.world.block.FRBlocks;
+import spsquared.forkrunners.world.block.entity.FRBlockEntityTypes;
+import spsquared.forkrunners.world.item.FRItems;
+import spsquared.forkrunners.world.item.component.FRDataComponents;
+
 public class ForkRunners implements ModInitializer {
 	public static final String MOD_ID = "forkrunners";
 
@@ -22,6 +30,16 @@ public class ForkRunners implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("oof!");
+
+		// registry init
+		FRBlocks.init();
+		FRItems.init();
+		FRBlockEntityTypes.init();
+		FRDataComponents.init();
+		FRSounds.init();
+
+		FRNetworking.init();
+		FREvents.init();
 	}
 
 	public static Identifier id(String path) {
